@@ -1,0 +1,265 @@
+.phoneNav,
+.install {
+  display: none;
+}
+.lost {
+  background: #fff1ce;
+  color: #633e07;
+  text-align: center;
+  padding: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+@media screen and (max-width: 1020px) {
+  .install {
+    display: flex;
+    width: 100%;
+    margin-block: 10px;
+    background: #e1f4ea;
+    color: #085047;
+    min-height: 44px;
+  }
+  .phoneNav {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px max(4px, env(safe-area-inset-right))
+      calc(6px + env(safe-area-inset-bottom))
+      max(4px, env(safe-area-inset-left));
+    background: white;
+    border-top: 1px solid #dae4df;
+    box-shadow: 0 -5px 20px #13383307;
+  }
+  .phoneNav button {
+    padding: 6px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    justify-content: center;
+    position: relative;
+    font-size: 12px;
+    color: #4b6068;
+    min-height: 54px;
+  }
+  .phoneNav button[aria-current] {
+    background: #e2f6ef;
+    color: #006b60;
+  }
+  .phoneNav span {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 8px);
+    width: 9px;
+    height: 9px;
+    background: #d85438;
+    border-radius: 50%;
+  }
+  aside.open {
+    width: min(310px, 88vw);
+    z-index: 6;
+    padding-top: calc(15px + env(safe-area-inset-top));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .open .brand {
+    margin-bottom: 16px;
+  }
+  .veil {
+    z-index: 5;
+  }
+  body:has(dialog[open]),
+  body:has(.open) {
+    overflow: hidden;
+  }
+  main {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: calc(98px + env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+  html {
+    scroll-padding-bottom: 92px;
+  }
+  dialog {
+    max-height: 90vh;
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+  }
+  dialog header {
+    position: sticky;
+    top: -18px;
+    z-index: 1;
+    background: white;
+    padding-block: 5px;
+  }
+  dialog input,
+  dialog select,
+  .chatForm input,
+  input,
+  select {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  button,
+  .groupActions button,
+  .gdetail summary,
+  dialog a {
+    min-height: 44px;
+  }
+  .shareRow label {
+    min-height: 44px;
+  }
+  .top .month button {
+    min-height: 40px;
+    min-width: 30px;
+  }
+  .top .month {
+    padding-block: 1px;
+  }
+  .top .mobile,
+  .top .bell {
+    width: 44px;
+  }
+  .top h1 {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+  .month,
+  .groupTabs button,
+  .primary {
+    touch-action: manipulation;
+  }
+  .groupTabs button {
+    min-height: 56px;
+  }
+  .welcome section {
+    padding-bottom: calc(25px + env(safe-area-inset-bottom));
+  }
+  .welcome form,
+  .welcome label,
+  .tool,
+  .tool label,
+  form,
+  form label,
+  .shareRow,
+  .debt > div,
+  .groupHero header > div,
+  .groupTotals > div,
+  .groups article {
+    min-width: 0;
+  }
+  .welcome select,
+  form select,
+  form input {
+    max-width: 100%;
+  }
+  .groupActions {
+    min-width: 0;
+  }
+  .groupActions button {
+    flex-wrap: wrap;
+  }
+  .person input,
+  .shareRow input {
+    padding-inline: 6px;
+  }
+  .entry {
+    min-height: 62px;
+  }
+  .calendar button {
+    min-height: 42px;
+  }
+  .breakdown .pie b {
+    font-size: 15px;
+    max-width: 108px;
+    overflow-wrap: anywhere;
+  }
+  .line a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .chatForm {
+    scroll-margin-bottom: 110px;
+  }
+}
+@media screen and (max-width: 410px) {
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .top .month {
+    order: 4;
+    flex: 1;
+    justify-content: space-between;
+    gap: 1px;
+  }
+  .top .primary {
+    order: 5;
+    padding-inline: 8px;
+  }
+  .top:has(.month) h1 {
+    min-width: calc(100% - 106px);
+  }
+  .groupHero header {
+    flex-wrap: wrap;
+  }
+  .tool .person {
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 25px;
+  }
+  .groupActions {
+    gap: 6px;
+  }
+  .groupActions button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+}
+@media screen and (max-width: 365px) {
+  .top .month,
+  .top .primary {
+    flex-basis: 100%;
+  }
+  .top .month button {
+    min-width: 42px;
+  }
+  .phoneNav button {
+    font-size: 11px;
+  }
+  .top h1 {
+    font-size: 21px;
+  }
+  .shareRow {
+    grid-template-columns: minmax(0, 1fr) 54px minmax(50px, auto);
+  }
+  .legend {
+    min-width: 100%;
+  }
+  .groupHero {
+    padding: 14px;
+  }
+}
+@media screen and (max-height: 480px) {
+  .phoneNav {
+    display: none;
+  }
+  main {
+    padding-bottom: 20px;
+  }
+}
+@media print {
+  .phoneNav,
+  .install,
+  .lost {
+    display: none;
+  }
+}
+
+@media screen and (max-width:800px){
+  main .quick {grid-template-columns:repeat(2,minmax(0,1fr))}
+  main .quick button {min-height:62px}
+}

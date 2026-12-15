@@ -3,7 +3,7 @@ if (
     "jdbc:mysql://localhost:33318/expense_sharing?",
   )
 )
-  throw Error("Use ./verify.ps1 for an isolated MySQL test run.");
+  throw Error("Use ../scripts/verify.ps1 for an isolated MySQL test run.");
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { preview } from "vite";
@@ -19,7 +19,7 @@ for (const [name, port, path] of [
     [
       "-Xmx192m",
       "-jar",
-      "target/ledger-1.jar",
+      "../backend/target/ledger-1.jar",
       "--service=" + name,
       "--server.port=" + port,
       "--spring.datasource.url=" + process.env.TEST_DB,

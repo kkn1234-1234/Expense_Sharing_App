@@ -5,8 +5,8 @@ import {mkdir} from 'node:fs/promises'
 const base='http://127.0.0.1:18080'
 const browser=await chromium.launch({channel:'chrome'})
 const size={width:1280,height:900}
-await mkdir('output',{recursive:true})
-const context=await browser.newContext({viewport:size,recordVideo:{dir:'.local/recordings',size}})
+await mkdir('../docs',{recursive:true})
+const context=await browser.newContext({viewport:size,recordVideo:{dir:'../.local/recordings',size}})
 const page=await context.newPage()
 page.setDefaultTimeout(15000)
 const click=name=>page.getByRole('button',{name,exact:true}).click()
@@ -82,5 +82,5 @@ try{
  await click('Balances')
  await caption('Jo is settled. Only the outstanding balances remain.',4000)
  await context.close()
- await page.video().saveAs('output/TabMates-walkthrough.webm')
+ await page.video().saveAs('../docs/TabMates-walkthrough.webm')
 }finally{await browser.close()}

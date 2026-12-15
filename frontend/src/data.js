@@ -70,6 +70,10 @@ export async function api(path, method = "GET", body) {
       Authorization: "Bearer " + session?.token,
     },
     body: JSON.stringify(body),
+  }).catch(() => {
+    throw Error(
+      "Cannot reach TabMates. Reconnect and check your records before retrying.",
+    );
   });
   const raw = await res.text();
   if (res.status === 401) {

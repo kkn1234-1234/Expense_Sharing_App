@@ -11,6 +11,8 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite",
+    "preview": "vite preview",
+    "phone": "vite build && node scripts/phone.mjs",
     "test": "playwright test"
   },
   "type": "module",

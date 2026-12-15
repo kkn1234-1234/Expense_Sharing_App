@@ -42,6 +42,8 @@ import {
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./refine.css";
+import "./mobile.css";
+import { Connection, Install, PhoneNav } from "./mobile";
 import { Summary, Charts } from "./charts";
 import { Login, Editor } from "./forms";
 import {
@@ -192,6 +194,7 @@ function App() {
     ...ledger.filter((x) => x.date.slice(0, 7) <= month),
   ]);
   function go(p) {
+    if (p !== page) history.pushState({ tab: p }, "", location.pathname);
     setPage(p);
     show(false);
     setFilter({});
@@ -224,10 +227,22 @@ function App() {
     const esc = (e) => {
       if (e.key === "Escape") show(false);
     };
+    function back(event) {
+      show(false);
+      open(null);
+      setFilter({});
+      err("");
+      setPage(
+        Object.hasOwn(menu, event.state?.tab) ? event.state.tab : "Dashboard",
+      );
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("popstate", back);
     window.addEventListener("keydown", esc);
     const timer = setInterval(() => tick((t) => t + 1), 60000);
     return () => {
       clearInterval(timer);
+      window.removeEventListener("popstate", back);
       window.removeEventListener("keydown", esc);
     };
   }, []);
@@ -335,7 +350,11 @@ function App() {
       <aside className={mobile ? "open" : ""}>
         <div className="brand">
           <Brand />
-          <button className="mobile" onClick={() => show(false)}>
+          <button
+            className="mobile"
+            aria-label="Close menu"
+            onClick={() => show(false)}
+          >
             <X />
           </button>
         </div>
@@ -354,6 +373,7 @@ function App() {
             </button>
           ))}
         </nav>
+        <Install />
         <div className="profile">
           <i>{user.name[0].toUpperCase()}</i>
           <div>
@@ -716,6 +736,7 @@ function App() {
           <article>Registered users · {stats?.members}</article>
         )}
       </main>
+      {!mobile && <PhoneNav {...{ page, go, show, notices }} />}
       {edit && (
         <Editor
           row={edit}
@@ -726,4 +747,9 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(user ? <App /> : <Login />);
+createRoot(document.getElementById("root")).render(
+  <>
+    <Connection />
+    {user ? <App /> : <Login />}
+  </>,
+);

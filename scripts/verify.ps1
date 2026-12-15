@@ -1,6 +1,12 @@
 if (!$env:JAVA_HOME) {$env:JAVA_HOME='C:\Program Files\Java\jdk-21'}
 $ErrorActionPreference='Stop'
-Set-Location $PSScriptRoot
+Set-Location (Split-Path $PSScriptRoot)
+if ($env:BASE_URL) {throw 'Unset BASE_URL before running isolated tests.'}
+mvn.cmd -q -f backend/pom.xml package
+if ($LASTEXITCODE){throw 'Maven failed'}
+if (!(Test-Path frontend/node_modules/.bin/vite.cmd)){npm.cmd --prefix frontend ci; if ($LASTEXITCODE){throw 'npm ci failed'}}
+npm.cmd --prefix frontend run build
+if ($LASTEXITCODE){throw 'Frontend build failed'}
 $bin='C:\Program Files\MySQL\MySQL\bin'
 if ($env:MYSQL_BIN) {$bin=$env:MYSQL_BIN}
 if (!(Test-Path "$bin\mysqld.exe")) {throw "Set MYSQL_BIN to your MySQL 8 bin directory."}
@@ -35,7 +41,7 @@ try {
     Set-Content "$dir.ready" ok
 
         $env:TEST_DB=$env:DB_URL
-        npm.cmd test
+        npm.cmd --prefix frontend test
         if($LASTEXITCODE){throw 'Integration tests failed'}
 
 } finally {
@@ -46,6 +52,12 @@ try {
         }
     }
     Remove-Item Env:MYSQL_PWD -ErrorAction SilentlyContinue
+    $local=(Resolve-Path -LiteralPath .local).Path
+    if ($server.WaitForExit(15000) -and (Split-Path $dir) -eq $local -and (Split-Path $dir -Leaf) -match '^test-[a-f0-9-]{36}$' -and !(Get-ChildItem -LiteralPath $dir -Recurse -Force -Attributes ReparsePoint) -and !((Get-Item -LiteralPath $dir).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        Remove-Item -LiteralPath $dir -Recurse -Force
+        Remove-Item -LiteralPath $key,$init,"$dir.ready" -ErrorAction SilentlyContinue
+        if ($LASTEXITCODE -eq 0) {Remove-Item -LiteralPath "$dir.log" -ErrorAction SilentlyContinue}
+    }
 }
 
 

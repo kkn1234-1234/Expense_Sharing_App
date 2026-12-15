@@ -6,5 +6,11 @@ const proxy = {
 };
 export default defineConfig({
   server: { proxy, host: "127.0.0.1", port: 5180, strictPort: true },
-  preview: { proxy },
+  preview: {
+    proxy,
+    host: "127.0.0.1",
+    port: 5180,
+    strictPort: true,
+    cors: false,
+  },
 });

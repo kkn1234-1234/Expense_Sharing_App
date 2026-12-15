@@ -1,3 +1,4 @@
+import { Share } from "./mobile";
 import React, { useState, useEffect, useRef } from "react";
 import {
   UsersRound,
@@ -707,6 +708,16 @@ export default function Groups({ groups, refresh, loadError }) {
                 <Copy size={16} />
                 {copied ? "Copied" : "Copy code"}
               </button>
+              <Share
+                text={
+                  "Join " +
+                  group.title +
+                  " in TabMates. Open Groups, then Join with code. Private code: " +
+                  code
+                }
+              >
+                Share invitation
+              </Share>
             </div>
           )}
           {modal === "Shared expense" && s && (

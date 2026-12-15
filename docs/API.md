@@ -35,7 +35,7 @@ Send each object separately. Cadence is Weekly, Monthly or Yearly. Expense categ
 
 ## Tables
 
-Spring SQL initialization creates missing tables from src/main/resources/schema.sql. Hibernate validates the mappings. MySQL enforces membership, same-owner account links and unique monthly budgets. The API verifies account type and JWT ownership.
+Spring SQL initialization creates missing tables from backend/src/main/resources/schema.sql. Hibernate validates the mappings. MySQL enforces membership, same-owner account links and unique monthly budgets. The API verifies account type and JWT ownership.
 
 | Table | Columns and constraints |
 | --- | --- |

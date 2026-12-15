@@ -1,6 +1,15 @@
-# TabMates | Expense tracker
+# TabMates | Expense sharing and tracking
 
 TabMates tracks personal or small business cash flow. Choose a home currency and time zone when registering. Existing members keep INR and India Standard Time. Dollar symbols refer to the home currency shown in your sidebar. The interface is in English. No bank connection is required.
+
+**[Step-by-step setup and testing PDF](docs/TabMates-Guide.pdf)** · [Walkthrough](docs/TabMates-walkthrough.mp4)
+
+## What to open
+
+- **backend/** is the Java 21 Spring Boot Maven project. Open this directory as the backend workspace.
+- **frontend/** is the React + Vite project with mobile install files and Playwright tests.
+- **docs/** contains the guide, walkthrough, Workbench queries, API, review and deployment notes.
+- **scripts/** contains the isolated Windows test runner. **deploy/** contains optional Docker deployment files.
 
 ## Run with MySQL Workbench
 
@@ -19,9 +28,36 @@ Both services use the same existing MySQL 8 server. Workbench is the client for 
 The local password is in the ignored .local/workbench.key file on the configured computer. Keep that folder private. The ZIP excludes credentials. A fresh copy prompts for the password unless DB_PASSWORD is set. Do not use the MySQL login to sign in on the website. Use a dedicated restricted database user for deployment.
 
 1. Open your local MySQL connection in Workbench and refresh **Schemas**.
-2. Expand **expense_sharing → Tables**. The application runs [schema.sql](src/main/resources/schema.sql) automatically. It only creates missing tables. The schema itself must already exist.
+2. Expand **expense_sharing → Tables**. The application runs [schema.sql](backend/src/main/resources/schema.sql) automatically. It only creates missing tables. The schema itself must already exist.
 3. Run [Workbench.sql](docs/Workbench.sql) to inspect members, balances, transactions, budgets, goals and recurring bills. These queries do not change data.
-4. If starting on another machine, install JDK 21, Maven 3.9, PowerShell 7, Node 22+ and MySQL 8. Create the empty expense_sharing schema in Workbench. Run the launcher. For a full rebuild use ./start.ps1. For troubleshooting see .local/auth.log and .local/ledger.log.
+4. If starting on another machine, install JDK 21, Maven 3.9, PowerShell 7, Node 22+ and MySQL 8. Create the empty expense_sharing schema in Workbench. Run the launcher. The launcher rebuilds the Java and React app before starting it. For troubleshooting see .local/auth.log and .local/ledger.log.
+
+## Separate VS Code terminals
+
+Open the whole project folder. Pick the quick launcher above OR the two terminals below. Each terminal starts at the project root. Use PowerShell 7.
+
+Terminal 1 starts both Spring Boot processes with the same JWT key. Keep it open.
+
+```powershell
+cd backend
+pwsh -NoProfile -File .\run.ps1
+```
+
+After the ready message, use Terminal 2. Install dependencies on the first run or after a lockfile change.
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Use http://127.0.0.1:5180/ and keep both windows open. To preview installation and offline help, replace the dev command with `npm.cmd run build` followed by `npm.cmd run preview`.
+
+## Android
+
+Use the production preview (the quick launcher does this) and Chrome USB port forwarding from device port 5180 to 127.0.0.1:5180. Visit http://localhost:5180/ on the phone. For remote use, serve the app and its API over trusted HTTPS. Use the browser’s home-screen installation menu when available. The PWA needs the server for data and authentication. Its service worker only caches offline help.
+
+For disposable demo data only on trusted Wi-Fi, keep the backend running and use `npm.cmd run phone` from frontend after npm ci. Select the private Wi-Fi address and visit the printed http://address:5181/ link on your phone. This exposes the app and API over unencrypted HTTP until stopped. Use USB or HTTPS for private data. Read the PDF for detailed steps.
 
 ## Share an expense
 
@@ -62,10 +98,10 @@ Use one home currency per member. The app supports amounts up to two decimal pla
 
 ## Verify
 
-Run `npm.cmd run build` and `mvn.cmd package` first. Local tests expect Chrome. Set JAVA_HOME to JDK 21.
+Run the Windows test script from the project root. It builds the frontend and backend and expects Chrome. Set JAVA_HOME to JDK 21.
 
-- Run `./verify.ps1` for an isolated MySQL 8 server on port 33318 using the same schema file. The script uses MYSQL_BIN if provided. The tests use API ports 18181 and 18182, plus UI port 4173. The test database stays under .local/test-* and the temporary server shuts down afterwards.
-- The Playwright suite covers the browser, persistence across login, isolation, JWT rejection, role checks, input validation, payment idempotency, monthly rollover, budget constraints, CSV download, group invitations, access control, partial repayments, concurrent confirmations, group chat and dinner splits. Screenshots go to test-results.
+- Run `./scripts/verify.ps1` for an isolated MySQL 8 server on port 33318 using the same schema file. The script uses MYSQL_BIN if provided. The tests use API ports 18181 and 18182, plus UI port 4173. The script shuts down its temporary server and cleans up its disposable test data.
+- The Playwright suite covers the browser, persistence across login, isolation, JWT rejection, role checks, input validation, payment idempotency, monthly rollover, budget constraints, CSV download, group invitations, access control, partial repayments, concurrent confirmations, group chat and dinner splits. Screenshots go to frontend/test-results.
 
 ## Architecture
 

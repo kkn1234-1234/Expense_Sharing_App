@@ -1,3 +1,4 @@
+import { Install } from "./mobile";
 import Google from "./Google";
 import Brand from "./Brand";
 import React, { useState } from "react";
@@ -6,7 +7,13 @@ import { cat, today, api, currency, currencies } from "./data";
 import { Converter } from "./tools";
 import { Modal } from "./Modal";
 const zones = [
-  ...new Set(["Asia/Kolkata", "UTC", ...Intl.supportedValuesOf("timeZone")]),
+  ...new Set([
+    "Asia/Kolkata",
+    "UTC",
+    ...(Intl.supportedValuesOf?.("timeZone") || [
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+    ]),
+  ]),
 ];
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const names = new Intl.DisplayNames(["en"], { type: "currency" });
@@ -44,6 +51,7 @@ export function Login() {
             ? "Set up your personal expense tracker."
             : "Split bills with friends and track your spending."}
         </p>
+        <Install />
         <Google err={err} />
         <form onSubmit={submit}>
           {register && (
@@ -54,7 +62,13 @@ export function Login() {
           )}
           <label>
             Email
-            <input name="email" required type="email" />
+            <input
+              name="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              required
+              type="email"
+            />
           </label>
           <label>
             Password

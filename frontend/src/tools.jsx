@@ -1,3 +1,4 @@
+import { Share } from "./mobile";
 import React, { useState } from "react";
 import {
   Copy,
@@ -157,6 +158,7 @@ export function Split({ record, accounts }) {
             <Copy size={16} />
             {copied === "Copied" ? "Copied" : "Copy breakdown"}
           </button>
+          <Share text={summary}>Share breakdown</Share>
           {copied === "manual" && (
             <textarea
               readOnly
@@ -465,7 +467,7 @@ export function QuickTools({ accounts, ledger, reminders, editor, go }) {
           Shared groups
         </button>
         <button onClick={() => choose("Split a bill")}>
-          <Users />
+          <Calculator />
           Split a bill
         </button>
         <button onClick={() => choose("Plan to payday")}>
