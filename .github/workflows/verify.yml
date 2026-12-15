@@ -1,0 +1,70 @@
+name: Verify TabMates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the verified build on the configured TabMates host
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: mvn -B package && npm run build
+      - run: |
+          export JWT_SECRET=$(openssl rand -hex 32) DB_PASSWORD=$(openssl rand -hex 24)
+          docker compose up -d --build
+          curl -fsS --retry 40 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/api/auth/google > /dev/null
+          curl -sS --retry 40 --retry-delay 3 --retry-all-errors -o /dev/null http://127.0.0.1:8080/api/groups
+          BASE_URL=http://127.0.0.1:8080 npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tabmates
+          path: |
+            dist
+            target/ledger-1.jar
+  deploy:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, tabmates-deploy]
+    environment: production
+    concurrency: tabmates-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: tabmates
+      - name: Start verified services
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REDIRECT_URI: ${{ vars.GOOGLE_REDIRECT_URI }}
+        run: |
+          test -s dist/index.html && test -s target/ledger-1.jar || exit 1
+          docker compose -p tabmatesproduction up -d --build
+          curl -fsS --retry 40 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/api/auth/google > /dev/null
+          for attempt in $(seq 1 40); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/groups)" = 401 ]; then exit 0; fi
+            sleep 3
+          done
+          exit 1

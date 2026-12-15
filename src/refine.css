@@ -1,0 +1,407 @@
+:root {
+  --muted: #57677a;
+  --teal: #007567;
+  background: #f5f7f5;
+}
+:focus-visible {
+  outline: 3px solid #2364bc;
+  outline-offset: 3px;
+}
+button,
+input,
+select {
+  min-width: 0;
+}
+button,
+a {
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.welcome {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  align-items: stretch;
+  padding: 0;
+  background: #fff;
+  place-items: stretch;
+}
+.coast {
+  background: #94d5d0 url("./coast.svg") center center/cover;
+  min-height: 100%;
+}
+.welcome section {
+  box-shadow: none;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 490px);
+  padding: 40px;
+}
+.welcome .brand {
+  margin: 0 0 56px;
+  font-size: 32px;
+}
+.welcome h1,
+.start h2 {
+  font:
+    normal 52px/1.1 Georgia,
+    serif;
+  letter-spacing: -1.8px;
+  color: #163d3e;
+}
+.welcome p {
+  font-size: 16px;
+  margin: 12px 0 30px;
+}
+.welcome form {
+  gap: 18px;
+}
+.welcome input,
+.welcome select,
+.welcome .primary {
+  min-height: 50px;
+  font-size: 15px;
+}
+.welcome label {
+  font-size: 14px;
+}
+.welcome .reveal,
+.convert {
+  justify-self: start;
+  color: var(--teal);
+  font-size: 13px;
+  padding: 0;
+  margin-top: -6px;
+}
+.welcome .primary {
+  margin: 0;
+}
+.welcome:has(select) .brand {
+  margin-bottom: 16px;
+}
+.welcome:has(select) form {
+  gap: 12px;
+}
+.welcome:has(select) h1 {
+  font-size: 37px;
+}
+.welcome:has(select) p {
+  margin: 6px 0 16px;
+}
+.start {
+  padding: clamp(24px, 4vw, 58px);
+  background:
+    linear-gradient(90deg, #e1f3ed 45%, transparent 72%),
+    url("./coast.svg") right 45%/52% auto no-repeat,
+    #e1f3ed;
+  border: none;
+}
+.start div {
+  max-width: 49%;
+  overflow-wrap: anywhere;
+}
+.start small {
+  letter-spacing: 2px;
+  color: #086659;
+  font-weight: 800;
+  font-size: 11px;
+}
+.start h2 {
+  font-size: clamp(30px, 3.4vw, 50px);
+  margin: 18px 0 0;
+}
+.start p {
+  color: #305052;
+  max-width: 380px;
+  margin: 14px 0 22px;
+}
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quick button,
+.outline {
+  background: white;
+  color: #155955;
+  border: 1px solid #d7e3de;
+  min-height: 43px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 750;
+}
+.quick button:hover,
+.outline:hover {
+  background: #e2f5ed;
+}
+.quick svg {
+  width: 17px;
+}
+.steps p {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  margin: 12px 0 0;
+}
+.steps b {
+  display: inline-block;
+  color: #153e40;
+  min-width: 190px;
+}
+.tool {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tool p {
+  margin: 0;
+  font-size: 13px;
+}
+.tool small,
+.pace {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #516172;
+}
+.tool summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 750;
+  padding-block: 6px;
+}
+.tool details p {
+  padding: 6px 0;
+}
+.tool input,
+.tool select,
+form input,
+form select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+.tool textarea {
+  min-height: 100px;
+}
+.tool .result,
+form .tool {
+  display: grid;
+  gap: 10px;
+  background: #eef8f4;
+  border-radius: 12px;
+  padding: 16px;
+  color: #17534e;
+}
+.result strong {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.person {
+  display: grid;
+  grid-template-columns: 1.5fr 66px 1fr 28px;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+.person input {
+  padding-inline: 8px;
+}
+.person strong,
+.pair,
+.result,
+.line,
+.entry,
+.progress,
+.legend {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pair b {
+  flex-shrink: 0;
+}
+dialog {
+  width: min(460px, 96%);
+  max-height: 90dvh;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 18px 0 12px;
+  text-align: center;
+}
+.calendar button {
+  min-height: 42px;
+  position: relative;
+  font-size: 13px;
+}
+.calendar button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #126359;
+}
+.calendar button span {
+  position: absolute;
+  bottom: 1px;
+  font-size: 10px;
+}
+.calendar small {
+  margin-bottom: 6px;
+}
+.pace {
+  font-weight: 650;
+  margin-top: 8px;
+}
+aside .profile {
+  padding-top: 16px;
+}
+nav button {
+  margin-bottom: 2px;
+}
+.entry:hover,
+.progress:hover,
+.line:hover {
+  background: #f3f9f6;
+}
+@media (max-width: 800px) {
+  .welcome {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .coast {
+    min-height: 0;
+    height: clamp(150px, 27dvh, 250px);
+    background-position: center 43%;
+    background-size: cover;
+  }
+  .welcome section {
+    padding: 26px 24px;
+  }
+  .welcome .brand {
+    margin-bottom: 22px;
+    font-size: 26px;
+  }
+  .welcome h1 {
+    font-size: 40px;
+  }
+  .welcome:has(select) .coast {
+    height: 95px;
+  }
+  .welcome p {
+    font-size: 14px;
+    margin: 10px 0 20px;
+  }
+  input,
+  select,
+  form input,
+  form select,
+  .welcome input,
+  .welcome select {
+    font-size: 16px;
+  }
+  .steps b {
+    display: block;
+  }
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .quick button {
+    flex-direction: column;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 12px;
+    min-height: 78px;
+    gap: 3px;
+  }
+  .quick svg {
+    width: 20px;
+  }
+}
+@media (max-width: 590px) {
+  .start {
+    padding: 150px 22px 22px;
+    background:
+      linear-gradient(0deg, #e1f3ed 60%, transparent 77%),
+      url("./coast.svg") center 42% / cover;
+  }
+  .start div {
+    max-width: 100%;
+  }
+  .start h2 {
+    margin-top: 10px;
+  }
+  .start p {
+    margin: 12px 0;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .person {
+    grid-template-columns: 1fr 48px 1fr 20px;
+  }
+  .top .primary {
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .month button {
+    padding: 6px 3px;
+  }
+}
+@media (max-width: 365px) {
+  .top {
+    display: flex;
+  }
+  .top .primary {
+    flex: 1;
+  }
+  .month {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stat strong {
+    font-size: 18px;
+  }
+}
+@media print {
+  .quick {
+    display: none;
+  }
+}
+.legend b {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.profile small:first-of-type {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile > div {
+  flex: 1;
+}
+.profile b {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 591px) {
+  .start {
+    background-position:
+      center,
+      right 37%,
+      center;
+  }
+}
+
+aside .brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  gap: 8px;
+  margin-inline: 8px;
+}
+aside .brand img { flex-shrink: 0; }
+aside .brand .mobile { margin-left: auto; }

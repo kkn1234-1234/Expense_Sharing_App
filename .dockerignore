@@ -1,0 +1,7 @@
+*
+!target
+target/*
+!target/ledger-1.jar
+!dist
+!dist/**
+!nginx.conf

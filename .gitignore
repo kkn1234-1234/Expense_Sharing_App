@@ -1,0 +1,11 @@
+node_modules/
+target/
+dist/
+.local/
+.env
+*.log
+test-results/
+playwright-report/
+*.jpg
+TabMates-source.zip
+output/

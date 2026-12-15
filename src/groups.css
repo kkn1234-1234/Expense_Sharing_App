@@ -1,0 +1,171 @@
+.groups {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.groupActions,
+.groupTabs,
+.groupTotals,
+.debt,
+.groupNote,
+.groupAlert,
+.chatForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.groupActions select {
+  margin-right: auto;
+  max-width: 100%;
+  font-size: 15px;
+}
+.groupAlert,
+.groupNote {
+  padding: 12px 16px;
+  background: #deefe9;
+  color: #12564e;
+  border-radius: 12px;
+}
+.groupHero {
+  background:
+    linear-gradient(95deg, #08564f 24%, #07534de8 54%, #07534d33),
+    url("./coast.svg") right 40%/55% auto no-repeat,
+    #08564f;
+  color: white;
+  padding: 30px;
+}
+.groupHero h2 {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+.groupHero small {
+  color: #e4fff5;
+}
+.groupHero button {
+  background: #fff;
+  color: #115750;
+  padding: 11px 16px;
+  font-weight: 750;
+  flex-shrink: 0;
+}
+.groupTotals {
+  gap: clamp(24px, 6vw, 96px);
+  margin-top: 32px;
+}
+.groupTotals strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 29px);
+  margin-top: 4px;
+}
+.groupTabs {
+  border-bottom: 1px solid #d3dedb;
+  gap: 6px;
+}
+.groupTabs button {
+  padding: 12px 18px;
+  color: #506564;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  font-weight: 700;
+}
+.groupTabs button[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.debt {
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #e6eeec;
+}
+.debt strong {
+  display: block;
+  font-size: 19px;
+  margin-top: 5px;
+}
+.debt:last-of-type {
+  margin-bottom: 16px;
+}
+.gdetail {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+.gdetail summary {
+  cursor: pointer;
+  font-weight: 750;
+  line-height: 1.8;
+}
+.gdetail p {
+  margin: 8px 0;
+}
+.shareRow {
+  display: grid;
+  grid-template-columns: 1fr 72px minmax(60px, auto);
+  gap: 10px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.shareRow label {
+  display: flex;
+  align-items: center;
+}
+.shareRow input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  min-height: 19px;
+  accent-color: var(--teal);
+  flex-shrink: 0;
+}
+.chatForm input {
+  flex: 1;
+}
+.bubble {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.bubble p {
+  color: #182d37;
+  margin-top: 4px;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+@media (max-width: 800px) {
+  .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .groupTabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .groupTabs button {
+    padding: 10px 2px;
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .groupHero {
+    padding: 18px;
+    background-size: cover;
+  }
+  .groupHero h2 {
+    font-size: 22px;
+  }
+  .groupTotals {
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .groupActions select {
+    width: 100%;
+  }
+  .groupHero header {
+    flex-wrap: wrap;
+  }
+  .groupActions button {
+    font-size: 13px;
+  }
+}
