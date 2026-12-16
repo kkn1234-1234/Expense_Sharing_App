@@ -1,8 +1,34 @@
-# TabMates | Expense sharing and tracking
+<p align="center">
+  <img src="frontend/public/icon-192.png" width="72" height="72" alt="">
+</p>
 
-TabMates tracks personal or small business cash flow. Choose a home currency and time zone when registering. Existing members keep INR and India Standard Time. Dollar symbols refer to the home currency shown in your sidebar. The interface is in English. No bank connection is required.
+<h1 align="center">TabMates</h1>
+<p align="center">Split shared bills, see who owes whom, and keep personal spending private.</p>
 
-**[Step-by-step setup and testing PDF](docs/TabMates-Guide.pdf)** · [Walkthrough](docs/TabMates-walkthrough.mp4)
+<p align="center">
+  <a href="docs/TabMates-walkthrough.mp4">Watch the 66-second demo</a> ·
+  <a href="docs/TabMates-Guide.pdf">Setup and testing guide</a> ·
+  <a href="#run-with-mysql-workbench">Run locally</a> ·
+  <a href="docs/API.md">API reference</a>
+</p>
+
+![TabMates desktop dashboard showing monthly income, expenses, category breakdown, recent purchases and budget progress](docs/images/dashboard.png)
+
+## One dinner, two bills
+
+Four friends split a ₹1,200 dinner. Only three take the ₹300 cab home. In TabMates, each bill has its own payer and participants. **Jo pays ₹300 for dinner. The three riders each pay ₹400 in total.** Expand any name to check the calculation.
+
+| Choose who shared the ride | Check outstanding balances | Track personal budgets |
+| :---: | :---: | :---: |
+| ![Ravi paid for the cab and Jo is excluded from the three equal shares](docs/images/split.png) | ![Friday dinner group showing four outstanding balances and repayment controls](docs/images/balances.png) | ![Monthly spending limits and remaining amounts across seven categories](docs/images/budgets.png) |
+
+*Screenshots from the React app using fictional data. The mobile views show the Android web layout.*
+
+**Shared groups** support guest invitations, weighted splits, chat, reminders and partial repayments. A recipient confirms the payment before the outstanding balance changes. TabMates records payments made elsewhere and never transfers funds.
+
+**Personal accounts** support 32 home currencies, recurring bills, spending reports and savings goals. Group members cannot see your private transactions.
+
+Built with [React and Vite](frontend/), [Spring Boot and Java 21](backend/), and [MySQL 8](backend/src/main/resources/schema.sql). The [Android web app](#android) uses the same backend.
 
 ## What to open
 
