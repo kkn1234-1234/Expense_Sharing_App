@@ -1,4 +1,4 @@
-param([switch]$WithFrontend)
+param([switch]$WithFrontend, [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 if ($env:JAVA_HOME) { $env:JAVA_HOME=$env:JAVA_HOME.TrimEnd('\') }
@@ -37,6 +37,10 @@ try {
         if ($i -eq 90) {throw 'Service timeout'}
     }
     Remove-Item Env:DB_PASSWORD,Env:JWT_SECRET,Env:GOOGLE_CLIENT_SECRET -ErrorAction SilentlyContinue
+    if ($CheckOnly) {
+        Write-Host 'Both services ready. Health checks passed. Stopping the test processes.'
+        return
+    }
     Write-Host 'Both services ready. Leave this window open. Press Ctrl+C to stop.'
     if($WithFrontend) {
         Set-Location ../frontend

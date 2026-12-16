@@ -30,17 +30,17 @@ The local password is in the ignored .local/workbench.key file on the configured
 1. Open your local MySQL connection in Workbench and refresh **Schemas**.
 2. Expand **expense_sharing → Tables**. The application runs [schema.sql](backend/src/main/resources/schema.sql) automatically. It only creates missing tables. The schema itself must already exist.
 3. Run [Workbench.sql](docs/Workbench.sql) to inspect members, balances, transactions, budgets, goals and recurring bills. These queries do not change data.
-4. If starting on another machine, install JDK 21, Maven 3.9, PowerShell 7, Node 22+ and MySQL 8. Create the empty expense_sharing schema in Workbench. Run the launcher. The launcher rebuilds the Java and React app before starting it. For troubleshooting see .local/auth.log and .local/ledger.log.
+4. If starting on another machine, install JDK 21, Maven 3.9, Windows PowerShell, Node 22+ and MySQL 8. Create the empty expense_sharing schema in Workbench. Run the launcher. The launcher rebuilds the Java and React app before starting it. For troubleshooting see .local/auth.log and .local/ledger.log.
 
 ## Separate VS Code terminals
 
-Open the whole project folder. Pick the quick launcher above OR the two terminals below. Each terminal starts at the project root. Use PowerShell 7.
+Open the whole project folder. Pick the quick launcher above OR the two terminals below. Each terminal starts at the project root. Command Prompt and Windows PowerShell both work.
 
 Terminal 1 starts both Spring Boot processes with the same JWT key. Keep it open.
 
 ```powershell
 cd backend
-pwsh -NoProfile -File .\run.ps1
+.\run.cmd
 ```
 
 After the ready message, use Terminal 2. Install dependencies on the first run or after a lockfile change.
@@ -98,7 +98,7 @@ Use one home currency per member. The app supports amounts up to two decimal pla
 
 ## Verify
 
-Run the Windows test script from the project root. It builds the frontend and backend and expects Chrome. Set JAVA_HOME to JDK 21.
+Run the Windows test script from the project root with powershell.exe -NoProfile -File .\scripts\verify.ps1. It builds the frontend and backend and expects Chrome. Set JAVA_HOME to JDK 21.
 
 - Run `./scripts/verify.ps1` for an isolated MySQL 8 server on port 33318 using the same schema file. The script uses MYSQL_BIN if provided. The tests use API ports 18181 and 18182, plus UI port 4173. The script shuts down its temporary server and cleans up its disposable test data.
 - The Playwright suite covers the browser, persistence across login, isolation, JWT rejection, role checks, input validation, payment idempotency, monthly rollover, budget constraints, CSV download, group invitations, access control, partial repayments, concurrent confirmations, group chat and dinner splits. Screenshots go to frontend/test-results.

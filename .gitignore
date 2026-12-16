@@ -9,3 +9,6 @@ playwright-report/
 *.jpg
 TabMates-source.zip
 output/
+backend/.classpath
+backend/.project
+backend/.settings/
